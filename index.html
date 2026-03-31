@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aklat at Kape - Coffee Shop</title>
+    <link rel="icon" type="image/x-icon" href="image/icon_image//1000004773-removebg-preview.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: peachpuff;
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+/* Navigation Bar */
+        nav {
+            background: linear-gradient(135deg, #6B4E31, #8B4513);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            height: 10%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+.nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+         }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #F4E4BC;
+            text-decoration: none;
+        }
+.nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+.nav-link {
+            color: #F4E4BC;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+/* Dropdown Menu */
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #8B4513;
+            min-width: 250px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            border-radius: 8px;
+        }
+.nav-item:hover .dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 1rem;
+            color: #F4E4BC;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(244, 228, 188, 0.1);
+        }
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
+       .dropdown-item:hover {
+          background: rgba(244, 228, 188, 0.1);
+        }
+       /* Banner */
+        .banner {
+           height: 100vh;
+           display: flex;
+           align-items: center;
+           justify-content: center;
+           text-align: center;
+           color: saddlebrown;
+           margin-top: 70px;
+           position: relative;
+        }
+.banner-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .banner-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        .cta-button {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            display: inline-block;
+            background: saddlebrown;
+            padding: 15px 25px;
+            color: black;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: all 00.3s ease;
+            box-shadow: 0 4px 15px white(210, 105, 30, 0.3);
+        }
+        .cta-button:hover { 
+            background: #B8860B;
+            transform: translate(-50%, -3px);
+            box-shadow: 0 6px 20px rgba(210, 105, 30, 0.4);
+        }
+/* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            margin-bottom: 4rem;
+        }
+        .section-title {
+            font-family: cursive;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #6B4E31;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #D2691E;
+            border-radius: 2px;
+        }
+        /* Menu Grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .menu-item {
+            font-family: cursive;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+            border-top: 4px solid #D2691E;
+            position: relative;
+            overflow: hidden;
+        }
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        .menu-image { 
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            transition: transform 0.3s ease;
+        }
+        .menu-item:hover .menu-image {
+            transform: scale(1.05);
+        }
+ .menu-item h3 {
+            font-size: 1.5rem;
+            color: #6B4E31;
+            margin-bottom: 1rem;
+        }
+        .price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #D2691E;
+            margin: 1rem 0;
+        }
+
+        .description {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+/* Contact Form Styles */
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            border-top: 4px solid #D2691E;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+.form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #6B4E31;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+.form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #D2691E;
+            box-shadow: 0 0 0 3px rgba(210, 105, 30, 0.1);
+        }
+.form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: #D2691E;
+            color: white;
+            padding: 1.2rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(210, 105, 30, 0.3);
+            width: 100%;
+        }
+.submit-btn:hover {
+            background: #B8860B;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(210, 105, 30, 0.4);
+        }
+
+        .message {
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-weight: 500;
+        }
+.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+.contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .contact-item {
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+.contact-item h4 {
+            color: #6B4E31;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            .banner-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .banner-content p {
+                font-size: 1.2rem;
+            }           
+            .contact-container {
+                padding: 2rem 1.5rem;
+            }
+          .submit-btn {
+              background: burlywood;
+              color: white;
+              padding: 1.2rem 3rem;
+              border: none;
+              border-radius: 50px;
+              font-size: 1.2rem;
+              font-weight: bold;
+              cursor: pointer;
+              transition: all 0.3s ease;
+              box-shadow: 0 4px 15px rgba(210, 105, 30, 0.3);
+              width: 100%;
+          }
+          .submit-btn:hover {
+              background: #B8860B;
+              transform: translateY(-2px);
+          }
+        }
+
+        /* Footer */
+        footer {
+            background: saddlebrown;
+            color: #F4E4BC;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            width: 100%;
+            z-index: 1000;
+        }
+</style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">☕ AKLAT AT KAPE</a>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#home" class="nav-link">HOME</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#menu" class="nav-link">MENU</a>
+                    <ul class="dropdown">
+                        <li><a href="#drinks" class="dropdown-item">Hot Drinks</a></li>
+                        <li><a href="#drinks" class="dropdown-item">Iced Drinks</a></li>
+                        <li><a href="#pastries" class="dropdown-item">Breads</a></li>
+                        <li><a href="#pastries" class="dropdown-item">Cakes</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#about" class="nav-link">ABOUT</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#contact" class="nav-link">CONTACT</a>
+                </li>
+            </ul>
+        </div>
+</nav>
+    
+    <!-- Banner -->
+    <section id="home" class="banner">
+        <img src="AKLAT AT KAPE_20260325_171813_0000.jpg" alt="banner" class="banner background">
+        <div class="banner-content">
+       <a href="#drinks"   class="cta-button">Explore Menu</a>
+        </div>
+    </section>
+<!-- Main Content -->
+    <main>
+        <!-- Drinks Section -->
+        <section id="drinks">
+            <h2 class="section-title">Our Drinks</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <img src="IMG_20260325_220610.png" alt="Classic latte" class="menu-image">
+                    <h3>Classic Latte</h3>
+                    <div class="price">₱150</div>
+                    <p class="description">A delicate balance of bold coffee and creamy texture, finished with a subtle layer of foam. our Classic Latte is a timeless treat that will leave you feeling cozy and satisfied.</p>
+                </div>
+                <div class="menu-item">
+                    <img src="IMG_20260325_220541.png" alt="Matcha latte" class="menu-image">
+                    <h3>Matcha Latte</h3>
+                    <div class="price">₱175</div>
+                    <p class="description">Our matcha latte is carefully crafted with premium japanese mtcha powder and steamed milk, A delightful escape from the ordinary.</p>
+                </div>
+                <div class="menu-item">
+                    <img src="IMG_20260325_220623.png" alt="cappuccino" class="menu-image">
+                    <h3>Cappuccino</h3>
+                    <div class="price">₱145</div>
+                    <p class="description">Expertly crafted with rich espresso, complemented by the milk's creamy sweetness, A timeless classic that's sure to satisfy.</p>
+                </div>
+                <div class="menu-item">
+                    <img src="1000005227-removebg-preview.png" alt="Hot Chocolate" class="menu-image">
+                    <h3>Hot Chocolate</h3>
+                    <div class="price">₱140</div>
+                    <p class="description">Indulge in the rich, velvet warmth of our chocolate Premium Cocoa with steamed milk with hint of sweetness, topped with marshmallows.</p>
+                </div>
+                <div class="menu-item">
+                    <img src="IMG_20260326_174927.png" alt="Babycino" class="menu-image">
+                    <h3>Babycino</h3>
+                    <div class="price">₱140</div>
+                    <p class="description">Treat your little one to a rich and creamy drink made with steamed milk and topped with sprinkles or cocoa powder, perfect for tiny taste buds.</p>
+                </div>
+                <div class="menu-item">
+                    <img src="IMG_20260326_174944.png" alt="Espresso" class="menu-image">
+                    <h3>Espresso</h3>
+                    <div class="price">₱130</div>
+                    <p class="description">Get a bold dose of energy with our espresso, perfect for quick pick-me-up or as a base for your favorite coffee drink.</p>
+                </div>
+                <div class="menu-item">
+                    <img src="IMG_20260326_183440.png" alt="Iced Matcha Strawberry" class="menu-image">
+                    <h3>Iced Matcha Strawberry</h3>
+                    <div class="price">₱185</div>
+                    <p class="description">Delightful fusion of japanese matchawand sweet strawberry goodness, creating a  cool and revitalizing drink that's perfect for warm days.</p>
+                </div>
+                <div class="menu-item">
+                    <img src="IMG_20260325_173921.png" alt="Iced Latte" class="menu-image">
+                    <h3>Iced latte</h3>
+                    <div class="price">₱165</div>
+                    <p class="description">Chill out with our iced latte, A perfect balance of bold coffee flavor and velvet texture just what you need to beat the heat.</p>
+                </div>
+                <div class="menu-item">
+                    <img src="IMG_20260325_214447.png" alt="Iced Americano" class="menu-image">
+                    <h3>Iced Americano</h3>
+                    <div class="price">₱140</div>
+                    <p class="description">Rich espresso over ice with water, giving smooth and refreshing taste, Simple and straightforward just like you like it.</p>
+                </div>
+                <div class="menu-item">
+                    <img src="IMG_20260327_095744.png" alt="Milk tea boba" class="menu-image">
+                    <h3>Milk tea boba</h3>
+                    <div class="price">₱150</div>
+                    <p class="description">A rich and creamy blend of black tea, milk, and sugar, with tapioca pearls that'll satisfy your cravings.</p>
+                </div>
+                <div class="menu-item">
+                    <img src="IMG_20260327_100108.png" alt="Matcha Boba" class="menu-image">
+                    <h3>Matcha Boba</h3>
+                    <div class="price">₱165</div>
+                    <p class="description">Earthly blend of premium matcha, milk, and sugar, with tapioca pearls. Perfect balance of bitter and sweet.</p>
+                </div>
+               <div class="menu-item">
+                   <img src="IMG_20260327_095827.png" alt="Ube Coconut Matcha" class="menu-image">
+                    <h3>Ube Coconut Matcha</h3>
+                    <div class="price">₱145</div>
+                    <p class="description">A tropical twist on the classic matcha drink! Creamy coconut milk, sweet ube, and matcha together in a refreshing boba drink.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Pastries Section -->
+        <section id="pastries">
+            <h2 class="section-title">Pastries & Breads</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <img src="1000005233-removebg-preview.png" alt="Pandecoco" class="menu-image">
+                    <h3>Pandecoco</h3>
+                    <div class="price">₱40</div>
+                    <p class="description">A Filipino classic! soft, fluffy bread filled with sweet Coconut flakes, perfect for a snack.</p>
+                </div>
+            <div class="menu-item">
+                <img src="1000005234-removebg-preview.png" alt="Ensaymada" class="menu-image">
+                    <h3>Ensaymada</h3>
+                    <div class="price">₱55</div>
+                    <p class="description">Soft, buttery pastry topped with sugar and cheese, sweet and savory combo that's hard to resist.</p>
+                </div>
+                <div class="menu-item">
+                    <img src="1000005235-removebg-preview.png" alt="Spanish Bread" class="menu-image">
+                    <h3>Spanish Bread</h3>
+                    <div class="price">₱40</div>
+                    <p class="description">Soft bread with a sweet, buttery filling, perfect for snack.</p>
+                </div>
+                <div class="menu-item">
+                    <img src="1000005236-removebg-preview.png" alt="Cheese Bread" class="menu-image">
+                    <h3>Cheese Bread</h3>
+                    <div class="price">₱50</div>
+                    <p class="description">Soft bread stuffed with creamy cheese filling, a perfect combo of savory and comfort.</p>
+                </div>
+                <div class="menu-item">
+                    <img src="1000005237-removebg-preview.png" alt="Ube Cake Slice" class="menu-image">
+                    <h3>Ube Cake Slice</h3>
+                    <div class="price">₱75</div>
+                    <p class="description">Moist and flavorful, with a sweet ube flavor and creamy frosting.</p>
+                </div>
+                <div class="menu-item">
+                    <img src="1000005245-removebg-preview.png" alt="Chocolate Muffin" class="menu-image">
+                    <h3>Chocolate Muffin</h3>
+                    <div class="price">₱65</div>
+                    <p class="description">Rich and chocolatey, Moist chocolate muffin packed with chocolate chips.</p>
+                </div>
+                <div class="menu-item">
+                    <img src="IMG_20260326_175227.png" alt="Matcha Croissant" class="menu-image">
+                    <h3>Matcha Croissant</h3>
+                    <div class="price">₱85</div>
+                    <p class="description">Flaky, buttery pastry infused with green tea flavor, A perfect balance of sweet and savory .</p>
+                </div>
+                <div class="menu-item">
+                    <img src="IMG_20260326_175209.png" alt="Chocolate Almond Croissant" class="menu-image">
+                    <h3>Chocolate Almond Croissant </h3>
+                    <div class="price">₱85</div>
+                    <p class="description">Chocolate Croissant is a classic combo, filled with rich chocolate, a match made in heaven.</p>
+                </div>
+                <div class="menu-item">
+                    <img src="IMG_20260326_184218.png" alt="Breakfast Croissant" class="menu-image">
+                    <h3>Breakfast Croissant </h3>
+                   <div class="price">₱89</div>
+                   <p class="description">Soft and buttery, filled with egg, cheese, bacon, perfect for a quick breakfast treat.</p>
+                </div>
+                <div class="menu-item">
+                    <img src="IMG_20260326_175305.png" alt="Ham and Cheese Croissant" class="menu-image">
+                    <h3>Ham and Cheese Croissant</h3>
+                    <div class="price">₱90</div>
+                    <p class="description">Savory delight! flaky pastry filled with ham and melted cheese, perfect for a quick snack or breakfast.</p>
+                </div>
+                <div class="menu-item">
+                    <img src="IMG_20260326_175345.png" alt="Breakfast Waffles" class="menu-image">
+                    <h3>Breakfast Waffles</h3>
+                    <div class="price">₱95</div>
+                    <p class="description">Crispy On the outside, fluffy on the inside, topped with egg, bacon, or sausage.</p>
+                </div>
+                <div class="menu-item">
+                    <img src="IMG_20260326_175327.png" alt="Strawberry Waffles" class="menu-image">
+                    <h3>Strawberry Waffle</h3>
+                    <div class="price">₱95</div>
+                    <p class="description">Fresh strawberries and whipped cream on top of a crispy waffle, A perfect combo of sweet and crunchy.</p>
+                </div>
+            </div>
+        </section>
+
+      <!-- About Section -->
+        <section id="about">
+            <h2 class="section-title">About Us</h2>
+            <p style="text-align: center; font-size: 1.2rem; max-width: 800px; margin: 0 auto; color: #666;">
+                Aklat at Kape is more than just a coffee shop. It's a cozy haven where you can enjoy 
+                premium coffee, delicious pastries, and lose yourself in your favorite books. 
+                Perfect for students, professionals, and book lovers alike.
+            </p>
+        </section>
+       
+       <!-- Contact Section -->
+        <section id="contact">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h4>📍 Location</h4>
+                    <p>Pagrai Hills Antipolo City</p>
+                </div>
+                <div class="contact-item">
+                    <h4>📱 Phone</h4>
+                    <p>+63 917 123 4567</p>
+                </div>
+                <div class="contact-item">
+                    <h4>✉️ Email</h4>
+                    <p>@aklatatkape2026.com</p>
+                </div>
+                <div class="contact-item">
+                    <h4>🕒 Hours</h4>
+                    <p>7AM - 10PM Daily</p>
+                </div>
+            </div>
+            
+            <div class="contact-container">
+                <form id="contactForm">
+                    <div id="formMessage"></div>
+                    
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Your Message *</label>
+                        <input type="text" id="Message" name="Your Message" required>
+                    </div>
+                        <button type="submit" class="submit-btn">SUBMIT</a>
+                            </button>
+                            </section>
+                            
+                            <!-- footer -->
+                            <footer id="contact"
+                                <p>© 2026 Aklat at kape all right reserve </p>
+                                </footer>
+                            
